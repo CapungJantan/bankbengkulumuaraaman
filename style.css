@@ -1,0 +1,446 @@
+*, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    height: 400px;
+    width: 300px;
+    margin: 0;
+    padding: 0;
+}
+.flex {
+	width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    border-radius: 6px;
+    line-height: 45px;
+    background: #f0f0f0;
+}
+.disabled {
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+
+#date, #month, #year {
+    text-align-last: center;
+}
+
+.container{
+    padding: 10px 30px 15px;
+    background: #e8e5e3;
+    overflow: hidden;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+}
+.container .halaman-hasil header {
+    opacity: 0;
+}
+.container.active .halaman-hasil {
+    bottom: 0;
+    border-radius: 0px;
+    box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+}
+.container.active .halaman-hasil button {
+    display: none;
+}
+.container.active .halaman-hasil header{
+    opacity: 1;
+}
+.container.active .halaman-form1 header{
+    opacity: 0.5;
+}
+
+
+
+.separator{
+    margin-top: 0px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.separator p{
+    color: #fff;
+}
+.separator .line{
+    width: 100%;
+    height: 1px;
+    background: #aaa;
+}
+
+
+/*HALAMAN 1 ---------------------------------------------------------------------------------------------*/
+.halaman-form1 header {
+    font-size: 30px;
+    text-align: center;
+    color: darkorange;
+    font-weight: bold;
+    cursor: pointer;
+}
+.halaman-form1 .other {
+    font-size: 0px;
+}
+.input-box .input-field {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 5px 0;
+}
+.input-box .input-field input {
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(255, 255, 255, .2);
+    outline: none;
+    color: black;
+    background: #f0f0f0;
+    border-radius: 6px;
+    padding: 15px 15px 15px 40px;
+}
+.input-box .input-field select {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #f0f0f0;
+    outline: none;
+    font-size: 12px;
+    color: black;
+    background-color: #e2e2e2;
+    border-radius: 6px;
+    padding: 15px 15px 15px 15px;
+    top: 100px;
+    appearance: none;
+}
+.input-box .input-field input::placeholder {
+    color: rgba(122, 122, 122, 0.5);
+    font-size: 12px;
+}
+.input-box .input-field i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/*HALAMAN 2 ---------------------------------------------------------------------------------------------*/
+.halaman-form2 {
+    display: flex;
+    justify-content: left;
+}
+.input-label {
+    width: 70%;
+}
+.input-label .label-field {
+    height: 50px;
+    font-size: 12px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+}
+.input-box2 {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    position: relative;
+}
+.input-box2 input {
+    width: 100%;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, .2);
+    outline: none;
+    font-size: 12px;
+    color: black;
+    background: #f0f0f0;
+    border-radius: 6px;
+    padding: 15px 15px 15px 15px;
+}
+.input-box2 input::placeholder {
+    color: rgba(122, 122, 122, 0.5);
+    font-size: 12px;
+}
+.radio-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 5px;
+}
+.radio {
+    position: relative;
+    width: 100%;
+}
+.radio input {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+    z-index: 0;
+    opacity: 0;
+}
+.radio label {
+    color: black;
+    cursor: pointer;
+    font-size: 9px;
+    
+}
+.radio .radio-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    transition: all 300ms ease;
+}
+input:hover + .radio-tile {
+    box-shadow: 0 0 12px var(orange);
+}
+input:checked + .radio-tile {
+    background-color: orange;
+    box-shadow: 0 0 12px var(orange);
+}
+input:checked + .radio-tile label {
+    color: white;
+}
+
+
+/* HALAMAN HASIL-----------------------------------------------------------------------------------------*/
+.halaman-hasil {
+    position: absolute;
+    left: 0;
+    bottom: -90%;
+    width: 100%;
+    padding: 20px 20px;
+    background: linear-gradient(to bottom, #006f5a, #1b9e69);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    height: 100%;
+    border-radius: 120px;
+    transition: all 0.5s ease;
+}
+.halaman-hasil .button {
+    width: 100%;
+    height: 45px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 40px;
+    color: white;
+    font-weight: 600;
+    justify-content: center;
+}
+.halaman-hasil table {
+    width: 100%;
+}
+.halaman-hasil header {
+    font-size: 30px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.hasil {
+    background-color: white;
+    color: black;
+    font-size: 11px;
+    font-weight: 600;
+    padding-top: 10px;
+    line-height: 50px;
+    border-radius: 10px;
+    padding: 15px 25px;
+    padding-bottom: 30px;
+}
+.hasil2 {
+    color: black;
+    font-size: 11px;
+    font-weight: 600;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    line-height: 40px;
+    border-radius: 10px;
+    padding: 15px 25px;
+    background-color: white;
+}
+.hasil-dsr {
+    width: 100%;
+    display: flex;
+}
+.dsr {
+    width: 100%;
+}
+.dashed td {
+    border-bottom: 0.5px dashed gray;
+}
+.xdashed td {
+    color: black;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: none
+}
+.halaman-formulir {
+    color: white;
+    font-size: 12px;
+    margin-top: 20px;
+    padding: 10px;
+}
+.formulir {
+    background-color: darkorange;
+    border: black;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 10px;
+    padding: 6px 10px;
+    text-decoration: none;
+}
+.hubungikami {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+}
+.hubungikami .img {
+    bottom: 0px;
+    height: 70px;
+    width: 100%;
+    font-size: 24px;
+    font-weight: 1000;
+    color: white;
+    background-color: darkorange;
+    cursor: pointer;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+.hubungikami .overlay {
+    position: absolute;
+    bottom: 70px;
+    left: 0px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    width: 100%;
+    height: 100vh;
+    transition: 0.5s;
+    visibility: hidden;
+    opacity: 0;
+}
+.hubungikami .menu {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: white;
+    width: calc(100% - 40px);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    transition: 0.5s;
+}
+.hubungikami .overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+.hubungikami .menu::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 20px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    transform: rotate(45deg);
+}
+.hubungikami .menu ul li {
+    list-style: none;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+.hubungikami .menu ul li img {
+    max-width: 36px;
+    margin-right: 10px;
+    opacity: 0.5;
+    transition: 0.5s;
+}
+.hubungikami .menu ul li:hover img {
+    opacity: 1;
+}
+.hubungikami .menu ul li a {
+    display: inline-block;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: 0.5s;
+    opacity: 0.5;
+}
+.hubungikami .menu ul li:hover a {
+    opacity: 1;
+}
+
+
+
+.js-search-select {
+    width: 100%;
+    height: 50px;
+}
+.js-search-select .active {
+    background: darkorange;
+    color: white;
+}
+.search-select {
+    width: 100%;
+    position: relative;
+}
+.search-select__input {
+    width: 100%;
+    outline: none;
+}
+.search-select__list {
+    list-style: none;
+    margin: unset;
+    padding: unset;
+    position: absolute;
+    overflow-y: auto;
+    height: 180px;
+    width: 100%;
+    z-index: 999;
+    background-color: white;
+    border-radius: 6px;
+}
+.search-select__button {
+    border: unset;
+    background: unset;
+    display: block;
+    text-align: left;
+    padding: 15px;
+    cursor: pointer;
+    width: 100%;
+    color: grey;
+}
+.search-select__item {
+    border-bottom: 1px solid #e9e9e9;
+    width: 100%;
+    cursor: pointer;
+}
+.search-select__item:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+@media (max-width: 355px) {
+.halaman-form2 .input-label label {
+  font-size: 12px;
+}}

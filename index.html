@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Babe Maman - Simulasi Kredit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  </head>
+
+  <body>
+    <div class="container">
+      <form id="form" class="container m-4 pl-4" method="POST">
+        <div class="halaman-form1" id="form1">
+          <header>SIMULASI KREDIT</header>
+          <br>
+          <div class="separator">
+              <div class="line"></div>
+          </div>
+          <div class="input-box"> <!--Nama Lengkap-------------------------------------------->
+            <div class="input-field">
+              <input type="text" id="namalengkap" placeholder="Nama Lengkap" name="Nama Lengkap" oninvalid="this.setCustomValidity('Isi Nama Lengkap')" oninput="this.setCustomValidity('')" Required/>
+              <i class='bx bxs-user'></i>
+            </div>
+          </div>
+          <div class="input-box"> <!--Nomor Handphone----------------------------------------->
+            <div class="input-field">
+              <input type="text" placeholder="Nomor Handphone" name="Nomor Handphone" oninvalid="this.setCustomValidity('Isi Nomor Handphone')" oninput="this.setCustomValidity('')" Required/>
+              <i class='bx bxs-phone'></i>
+            </div>
+          </div>
+          <div class="input-box"> <!--Instansi------------------------------------------------>
+            <div class="input-field">
+              <input type="text" id="instansi" placeholder="Instansi" name="Instansi" oninvalid="this.setCustomValidity('Isi Tempat Kerja')" oninput="this.setCustomValidity('')" Required/>
+              <i class='bx bxs-building'></i>
+            </div>
+          </div>
+          <div class="input-box"> <!--Jabatan------------------------------------------------->
+            <div class="input-field">
+              <div class="flex">
+                <div class="submit"><input type="button" name="submit" value="Jabatan"/></div>
+                <select name="Jabatan" class="input-jabatan" id="Jabatan" oninvalid="this.setCustomValidity('Pilih Jabatan')" onchange="this.setCustomValidity('')" Required>
+                  <option value="" disabled selected hidden>Pilih disini</option>
+                  <option value="1">ASN Struktural</option>
+                  <option value="2">ASN Fungsional</option>
+                  <option value="3">ASN PPPK</option>
+                </select>
+              </div>
+              <i class='bx bxs-bookmarks'></i>
+            </div>
+          </div>
+          <div class="input-box"> <!--Gaji Bersih--------------------------------------------->
+            <div class="input-field">
+              <input class="input" type="text" placeholder="Gaji Bersih" name="Gaji" id="rupiah" max="99999999999999" maxlength="13" oninvalid="this.setCustomValidity('Isi Nominal Gaji Bersih')" oninput="this.setCustomValidity('')" Required/>
+              <i class='bx bxs-coin-stack'></i>
+            </div>
+          </div>
+          <div class="input-box"> <!--Tanggal Lahir------------------------------------------->
+            <div class="input-field">
+              <div class="flex">
+              <div class="submit"><input type="button" name="submit" value="Tanggal Lahir"/></div>
+              <select name="date" id="date" oninvalid="this.setCustomValidity('Pilih Tanggal Lahir')" onchange="this.setCustomValidity('')" Required>
+                <option value="" disabled selected hidden>dd</option>
+                <!-- Options for days will be added by JavaScript -->
+              </select>
+              <select name="month" id="month" oninvalid="this.setCustomValidity('Pilih Bulan Lahir')" onchange="this.setCustomValidity('')" Required>
+                <option value="" disabled selected hidden>mm</option>
+                <!-- Options for months will be added by JavaScript -->
+              </select>
+              <select name="year" id="year" oninvalid="this.setCustomValidity('Pilih Tahun Lahir')" onchange="this.setCustomValidity('')" Required>
+                <option value="" disabled selected hidden>yyyy</option>
+                <!-- Options for years will be added by JavaScript -->
+              </select>
+              <i class='bx bxs-calendar'></i>
+              </div>
+            </div>
+          </div>
+          <div class="other">     <!--Lain-Lain----------------------------------------------->
+            <div id="age"></div>
+          </div>
+          <div class="separator">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div class="halaman-form2" id="form2">
+          <div class="input-label"> <!--Label------------------------------------------------->
+            <div class="label-field">Nominal Plafond</div>
+            <div class="label-field">Jangka Waktu</div>
+            <div class="label-field">Status Nasabah</div>
+          </div>
+          <div class="input-box2"> <!--Pf / Jw / Status--------------------------------------->
+            <div class="js-search-select" data-type="input1">
+              <input type="text" autocomplete="off" class="js-input-search" name="Plafond" placeholder="Nominal" id="pf" oninvalid="this.setCustomValidity('Tentukan Plafond Pinjaman')" oninput="this.setCustomValidity('')" onchange="this.setCustomValidity('')" onselect="this.setCustomValidity('')" Required>
+            </div>
+            <div class="js-search-select" data-type="input2">
+                <input type="text" autocomplete="off" class="js-input-search" name="Jangka Waktu" placeholder="Bulan" id="jw" oninvalid="this.setCustomValidity('Tentukan Jangka Waktu Pinjaman')" oninput="this.setCustomValidity('')" onchange="this.setCustomValidity('')" onselect="this.setCustomValidity('')" Required>
+            </div>
+            <div class="radio-group">
+              <div class="radio">
+                <input type="radio" name="Status Pinjaman" value="Baru" id="baru" oninvalid="this.setCustomValidity('Pilih Salah Satu Status')" oninput="this.setCustomValidity('')" Required>
+                <div class="radio-tile">
+                  <label for="st">Baru</label>
+                </div>
+              </div>
+              <div class="radio">
+                <input type="radio" name="Status Pinjaman" value="Top-Up" id="topup" Required>
+                <div class="radio-tile">
+                  <label for="st">Top-Up</label>
+                </div>
+              </div>
+              <div class="radio">
+                <input type="radio" name="Status Pinjaman" value="Bank Lain" id="banklain" Required>
+                <div class="radio-tile">
+                  <label for="st">Bank Lain</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div class="halaman-hasil"> <!--Hasil------------------------------------------------->
+          <button class="button" type="submit" id="submit-button">PROSES</button>
+          <header>Hasil Perhitungan</header>
+          <br>
+          <div class="separator">
+            <div class="line"></div>
+          </div>
+          <br>
+          <h3> </h3>
+          <div class="hasil"> <!--hasil satu-------------------------------------------------->
+            <table class="dashed">
+              <tr>
+                <td>Plafond</td>
+                <td>=</td>
+                <td align="right" id="nom"></td>
+              </tr>
+              <tr>
+                <td>Jangka Waktu</td>
+                <td>=</td>
+                <td align="right"  id="jwz"></td>
+              </tr>
+              <tr>
+                <td>Bunga</td>
+                <td>=</td>
+                <td align="right"  id="bgs"></td>
+              </tr>
+              <tr>
+                <td>Status Pinjaman</td>
+                <td>=</td>
+                <td align="right"  id="sts"></td>
+              </tr>
+              <tr>
+                <td>Gaji Bersih</td>
+                <td>=</td>
+                <td align="right"  id="gjs"></td>
+              </tr>
+            </table>
+          </div>
+          <br>
+          <div class="hasil2"> <!--hasil dua-------------------------------------------------->
+            <div class="hasil-ags">
+              <table class="xdashed">
+                <tr>
+                  <td>Angsuran</td>
+                  <td align="right"  id="ags"></td>
+                </tr>
+              </table>
+            </div>
+            <div class="hasil-dsr">
+              <div class="dsr">
+                <table class="xdashed">
+                  <tr>
+                    <td>Persentase</td>
+                    <td align="right"  id="dsr"></td>
+                  </tr>
+                </table>
+              </div>
+              <div class="maxdsr">
+                <table class="xdashed">
+                  <tr>
+                    <td align="right"  id="dsrmax"></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="halaman-formulir"> <!--formulir----------------------------------------->
+              <span>Download formulir disini </span>
+              <a href="pensiun.pptx" class="formulir">formulir</a>
+          </div>
+          <div class="hubungikami"> <!--menu hubungi------------------------------------------>
+            <div class="img" onclick="hubungi()">
+              <span>Hubungi Kami</span>
+            </div>
+            <div class="overlay" onclick="hubungi()">
+            <div class="menu">
+              <ul>
+                <li><img src="img/icon-call.png"><a id="callLink" href="#" target="_blank">Telepon ( 0823-7590-7323 )</a></li>
+                <li><img src="img/icon-email.png"><a id="emailLink" href="#" target="_blank">Email ( kredit.muaraaman@gmail.com )</a></li>
+                <li><img src="img/icon-whatsapp.png"><a id="whatsappLink" href="#" target="_blank">Whatsapp ( 0823-7590-7323 )</a></li>
+                <li><img src="img/icon-message.png"><a id="messageLink" href="#" target="_blank">Pesan ( 0823-7590-7323 )</a></li>
+              </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div 
+          id="message"
+          style="
+            display: none;
+            margin: 20px;
+            font-weight: bold;
+            color: darkorange;
+            padding: 8px;
+            background-color: beige;
+            border-radius: 4px;
+            border-color: aquamarine;
+          ">
+        </div> <!--Pesan Proses--------------------------------------------------------------->
+      </form>
+    </div>
+
+
+    <!------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.js'></script>
+    <!-- hitung usia ------------------------------------------------------------------------->
+    <script>
+      var arrItems = [];
+      var arrItems2 = [];
+      var y = 0;
+      function age() {
+          var d1 = document.getElementById('date').value;
+          var m1 = document.getElementById('month').value;
+          var y1 = document.getElementById('year').value;
+
+          var date = new Date();
+          var d2 = date.getDate();
+          var m2 = 1 + date.getMonth();
+          var y2 = date.getFullYear();
+          var month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+          if(d1 > d2){
+            d2 = d2 + month[m2 - 1];
+            m2 = m2 - 1;
+          }
+          if(m1 > m2){
+            m2 = m2 + 12;
+            y2 = y2 - 1;
+          }
+          var d = d2 - d1;
+          var m = m2 - m1;
+
+          y = ((y2 - y1)*12)+m;
+          console.log("Nilai y:", y);
+          document.getElementById('age').innerHTML = y;
+          document.getElementById('age').value = y;
+          updateArray(y);
+          return y;
+          //generatejangkawaktu(y);
+          //generateplafond();
+      }
+    </script>
+    <!-- rumus anuitas ----------------------------------------------------------------------->
+    <script>
+      function cekParam(pf, jw){
+        if(Number.isNaN(pf) &&  Number.isNaN(jw)) 
+          return true
+        else
+          return false
+        }
+      function cleanFormat(rupiahString){
+        return parseFloat(rupiahString.replace(/Rp|\./g, '').replace(',', '.', 'Bulan'));
+        }
+      function hitungAnu(pf, lama) {
+        var statuspj = document.querySelector('input[name="Status Pinjaman"]:checked');
+        if (statuspj) {
+          switch(statuspj.value) {
+            case "Baru":
+              var bg = 10.60;
+            break;
+            case "Top-Up":
+              var bg = 10.60;
+            break;
+            case "Bank Lain":
+              var bg = 10.60;
+            break;
+          }
+        }
+        var bb = (bg/100)/12; 
+        var db = lama;
+        var pb = (1 + bb) ** cleanFormat(db); 
+        var out = (cleanFormat(pf)) * ((bb * pb) / (pb - 1));
+        return Math.round(out).toLocaleString('id');
+      }
+      $("#submit-button").click(function(){
+        $("#nom").empty();
+        $("#jwz").empty();
+        $("#bgs").empty();
+        $("#ags").empty();
+        $("#sts").empty();
+        $("#gjs").empty();
+        $("#dsr").empty();
+        $("#dsrmax").empty();
+        $("#maxags").empty();
+
+        const wanama = document.getElementById ('namalengkap').value;
+        const wadinas = document.getElementById ('instansi').value;
+        var pfz = $("#pf").val();
+        var jwz = $("#jw").val();
+        var gjs = $("#rupiah").val();
+        var sts = document.querySelector('input[name="Status Pinjaman"]:checked').value;
+        if (sts) {
+          switch(sts) {
+            case "Baru":
+              var bgs = "10.60 %";
+            break;
+            case "Top-Up":
+              var bgs = "10.60 %";
+            break;
+            case "Bank Lain":
+              var bgs = "10.60 %";
+            break;
+          }
+        }
+        var jabatan = document.getElementById("Jabatan").value;
+        if (jabatan === "1") {
+            var dsrmax = 100;
+          } else if (jabatan === "2") {
+            var dsrmax = 100;
+          } else if (jabatan === "3") {
+            var dsrmax = 80;
+        }
+        var gajibersih = cleanFormat(gjs);
+        var anu = hitungAnu(pfz, jwz);
+        var anuitas = cleanFormat(anu);
+        var dsr = (anuitas/gajibersih)*100;
+        var maxags = (gajibersih * dsrmax) / 100;
+
+        var dsrElement = document.getElementById("dsr");
+        animateValue(dsrElement, 0, dsr, 5000); //10000 ms
+
+        $("#nom").append((pfz).toLocaleString('id'));
+        $("#jwz").append(jwz);
+        $("#bgs").append(bgs); 
+        $("#ags").append("Rp " + anu);
+        $("#sts").append(sts);
+        $("#gjs").append(gjs);
+        $("#dsr").append(dsr.toFixed(2) + "%");
+        $("#dsrmax").append("("+dsrmax.toFixed(2) + "%)");
+
+        console.log("Plafond:", pfz);
+        console.log("Jangka Waktu:", jwz);
+        console.log("Bunga:", bgs);
+        console.log("Angsuran:", "Rp " + anu);
+        console.log("Status Pinjaman:", sts);
+        console.log("Gaji Bersih:", gjs);
+        console.log("DSR:", dsr.toFixed(2) + "%");
+        console.log("DSR Max:", "(" + dsrmax.toFixed(2) + "%)");
+
+        setTimeout(function() {
+            if (dsr > dsrmax) {
+              $(".hasil2").css("background-color", "red");
+              alert("Angsuran melebihi batas maksimum!");
+            }
+        }, 6000);
+      });
+    </script>
+    <!-- currency ---------------------------------------------------------------------------->
+    <script type="text/javascript">
+      var rupiah = document.getElementById('rupiah');
+      rupiah.addEventListener('input', function(e) {
+        var number_string = this.value.replace(/[^,\d]/g, '').toString();
+        number_string = number_string.replace(/^0+/, '');
+        var formatted = number_string.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        this.value = formatted ? 'Rp ' + formatted : '';
+      });
+    </script>
+    <!-- posting ke database ----------------------------------------------------------------->
+    <script>
+        document.getElementById("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("message").textContent = "Sedang Diproses..";
+        document.getElementById("message").style.display = "block";
+        document.getElementById("submit-button").disabled = true;
+        document.getElementById('form2').classList.add('disabled');
+        const wanama = document.getElementById ('namalengkap').value;
+        const wadinas = document.getElementById ('instansi').value;
+
+        // Collect the form data
+        var formData = new FormData(this);
+        var keyValuePairs = [];
+        for (var pair of formData.entries()) {
+        keyValuePairs.push(pair[0] + "=" + pair[1]);
+        }
+
+        var formDataString = keyValuePairs.join("&");
+
+        // Send a POST request to your Google Apps Script
+        fetch(
+        "https://script.google.com/macros/s/AKfycbyHGoaOYn0kaTdYg1aAKNKHPimwvQvJaoogdx25hU3TVNuLQuOHwEidp_D65xBw6Dw/exec",
+        {
+            redirect: "follow",
+            method: "POST",
+            body: formDataString,
+            headers: {
+            "Content-Type": "text/plain;charset=utf-8",},
+        }
+        )
+        .then(function (response) {
+          // Check if the request was successful
+            if (response) {
+              return response; // Assuming your script returns JSON response
+            } else {
+              throw new Error("Proses Penginputan Gagal, Silahkan Ulangi.");
+            }
+        })
+        .then(function (data) {
+            // Display a success message
+            document.getElementById("message").textContent = "Proses Berhasil!";
+            document.getElementById("message").style.display = "block";
+            document.getElementById("message").style.backgroundColor = "blue";
+            document.getElementById("message").style.color = "beige";
+            document.getElementById("submit-button").disabled = false;
+            document.getElementById("form").reset();
+
+            // Display result
+            document.getElementById("form").classList.add("active");
+
+            setTimeout(function () {
+            document.getElementById("message").textContent = "";
+            document.getElementById("message").style.display = "none";}, 2600);
+        })
+        .catch(function (error) {
+            // Handle errors, you can display an error message here
+            console.error(error);
+            document.getElementById("message").textContent ="Terjadi Kesalahan Dalam Proses, Silahkan Ulangi.";
+            document.getElementById("message").style.display = "block";});
+        });
+
+    </script>
+    <!-- disable ----------------------------------------------------------------------------->
+    <script>
+      const halamansatu = document.getElementById('form1');
+      const halamandua = document.getElementById('form2');
+
+      halamandua.classList.add('disabled');
+      halamansatu.addEventListener('input', () => {
+        const allFilled = [...halamansatu.querySelectorAll('input[required], select[required]')].every(input => input.value.trim() !== '');
+        if (allFilled) {
+          halamansatu.classList.add('disabled');
+          halamandua.classList.remove('disabled');
+          age();
+        } else {
+          halamandua.classList.add('disabled');
+          halamansatu.classList.remove('disabled');
+        }
+      });
+    </script>
+    <!-- max number -------------------------------------------------------------------------->
+    <script>  
+        document.querySelectorAll('input[type="number"]').forEach(input =>{
+          input.oninput = () =>{
+            if(input.value.length > input.maxLength) input.value = input.value.slice(0, input.maxLength);
+          };
+        });
+    </script>
+    <!-- tanggal lahir------------------------------------------------------------------------>
+    <script>
+      // Fungsi untuk mengisi pilihan hari
+      function populateDays() {
+        let selectDay = document.getElementById('date');
+        for (let i = 1; i <= 31; i++) {
+          let option = document.createElement('option');
+          option.textContent = i < 10 ? '0' + i : i;
+          option.value = i;
+          selectDay.appendChild(option);
+        }
+      }
+    
+      // Fungsi untuk mengisi pilihan bulan
+      function populateMonths() {
+        let selectMonth = document.getElementById('month');
+        for (let i = 1; i <= 12; i++) {
+          let option = document.createElement('option');
+          option.textContent = i < 10 ? '0' + i : i;
+          option.value = i;
+          selectMonth.appendChild(option);
+        }
+      }
+    
+      // Fungsi untuk mengisi pilihan tahun
+      function populateYears() {
+        let selectYear = document.getElementById('year');
+        let year = new Date().getFullYear();
+        for (let i = year; i >= 1960; i--) {
+          let option = document.createElement('option');
+          option.textContent = i;
+          option.value = i;
+          selectYear.appendChild(option);
+        }
+      }
+    
+      // Memanggil fungsi saat halaman dimuat
+      document.addEventListener('DOMContentLoaded', function() {
+        populateDays();
+        populateMonths();
+        populateYears();
+      });
+    </script>
+    <!-- animasi ----------------------------------------------------------------------------->
+    <script>
+      function animateValue(obj, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          obj.innerHTML = (progress * (end - start) + start).toFixed(2) + " %";
+          if (progress < 1) {
+              window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+    </script>
+    <!-- search input ------------------------------------------------------------------------> 
+    <script>
+      function pfOptions(maxValue, step, format) {
+        const options = [];
+        for (let i = step; i <= maxValue; i += step) {
+          options.push(`${format} ${i.toLocaleString('id')}`);
+        }
+        return options;
+      }
+      function jwOptions(maxValue, step, format) {
+        const options = [];
+        for (let i = step; i <= maxValue; i += step) {
+          options.push(`${i} ${format}`);
+        }
+        return options;
+      }
+      function updateArray(yValue) {
+        var jabatan = document.getElementById("Jabatan").value;
+        if (jabatan === "1") {
+          var jwusia = 696;
+          var jwmax = 180;
+          var pfmax = 500000000;
+        } else if (jabatan === "2") {
+          var jwusia = 720;
+          var jwmax = 180;
+          var pfmax = 500000000;
+        } else if (jabatan === "3") {
+          var jwusia = 696;
+          var jwmax = 60;
+          var pfmax = 200000000;
+        }
+        var jangkawaktu = jwusia - yValue; if (jangkawaktu > jwmax) {jangkawaktu = jwmax;}
+        arrItems2 = jwOptions(jangkawaktu, 1, 'Bulan');
+        arrItems = pfOptions(pfmax, 1000000, 'Rp');
+      } 
+      class SelectSearch {
+        constructor(select) {
+          this.select = select;
+          this.input = this.select.querySelector('.js-input-search');
+          this.click = this.clickOutsideSelect.bind(this);
+          this.name = '';
+          this.listeners();
+        }
+        
+        listeners() {
+          this.input.addEventListener('click', this.showAllItems.bind(this));
+          this.input.addEventListener('input', this.onInputChange.bind(this));
+        }
+        
+        showAllItems() {
+          this.removeDropdown();
+          const dataType = this.select.getAttribute('data-type');
+          if (dataType === 'input1') {
+            this.createDropdown(arrItems, 'input1');
+          } else if (dataType === 'input2') {
+            this.createDropdown(arrItems2, 'input2');
+          }
+        }
+        
+        onInputChange() {
+          this.removeDropdown();
+          const value = this.input.value.toLowerCase();
+          const dataType = this.select.getAttribute('data-type');
+          const filteredItems = dataType === 'input1' ? arrItems.filter(item => item.toLowerCase().includes(value)) : arrItems2.filter(item => item.toLowerCase().includes(value));
+          
+          this.createDropdown(filteredItems);
+        }
+        
+        createDropdown(list) {
+          window.addEventListener('click', this.click);
+          
+          const listItems = document.createElement('ul');
+          listItems.className = 'search-select__list js-dropdown-list';
+    
+          list.forEach(item => {
+            const listItem = document.createElement('li');
+            const ButtonItem = document.createElement('button');
+            
+            ButtonItem.className = item === this.name ? 'search-select__button active' : 'search-select__button';
+            listItem.className = 'search-select__item';
+    
+            ButtonItem.innerHTML = item;
+            ButtonItem.addEventListener('click', this.choiceItemClick.bind(this));
+            
+            listItem.appendChild(ButtonItem);
+            listItems.appendChild(listItem);
+          });
+    
+          this.select.appendChild(listItems);
+        }
+        
+        removeDropdown() {
+          window.removeEventListener('click', this.click);
+          const listItems = document.querySelector('.js-dropdown-list');
+          if (listItems) listItems.remove();
+        }
+        
+        choiceItemClick(e) {
+          e.preventDefault();
+          this.input.value = e.target.innerHTML;
+          this.name = e.target.innerHTML;
+          
+          this.removeDropdown();
+        }
+        
+        clickOutsideSelect(e) {
+          if (!e.target.closest('.js-search-select')) this.removeDropdown();
+        }
+      }
+      document.querySelectorAll(".js-search-select").forEach((item) => new SelectSearch(item));
+    </script>
+    <!-- hubungi kami ------------------------------------------------------------------------>
+    <script>
+      function hubungi() {
+        const hubungimenu = document.querySelector('.overlay');
+        hubungimenu.classList.toggle('active');
+      }
+
+      function hubungiData() {
+          const hubunginama = document.getElementById('namalengkap').value;
+          const hubungidinas = document.getElementById('instansi').value;
+          const hubungipesan = "saya ingin berkonsultasi mengenai pinjaman di Bank Bengkulu Cabang Muara Aman..."
+          return { hubunginama, hubungidinas, hubungipesan };
+      }
+
+      function hubungiText(data) {
+          return `nama saya ${data.hubunginama} bekerja di instansi ${data.hubungidinas}, ${data.hubungipesan}`;
+      }
+
+      function generateWA(text) {
+          const encodedText = encodeURIComponent(text);
+          return `https://wa.me/+6282375907323?text=${encodedText}`;
+      }
+      function generateSMS(text) {
+          const encodedText = encodeURIComponent(text);
+          return `sms://+6282375907323?body=${encodedText}`;
+      }
+      function generateEmail(data) {
+            const subject = encodeURIComponent("Konsultasi Pinjaman");
+            const body = encodeURIComponent(hubungiText(data));
+            return `mailto:kredit.muaraaman@gmail.com?subject=${subject}&body=${body}`;
+      }
+      function generateCall() {
+          return `tel:+6282375907323`;
+      }
+
+      document.getElementById('form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const hbData = hubungiData();
+            const hbText = hubungiText(hbData);
+            // whatsapp
+            const waLink = generateWA(hbText);
+            document.getElementById('whatsappLink').href = waLink;
+            console.log('WhatsApp:', waLink);
+            // pesan
+            const smsLink = generateSMS(hbText);
+            document.getElementById('messageLink').href = smsLink;
+            console.log('Pesan:', smsLink);
+            // email
+            const emailLink = generateEmail(hbData);
+            document.getElementById('emailLink').href = emailLink;
+            console.log('Email:', emailLink);
+            // telepon
+            const callLink = generateCall();
+            document.getElementById('callLink').href = callLink;
+            console.log('Telepon:', callLink);
+        });
+    </script>
+  </body>
+</html>
